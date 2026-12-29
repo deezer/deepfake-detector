@@ -2,7 +2,7 @@
 Training code
 
 example:
-python -m scripts.final.train --config specnn_amplitude --gpu 0
+python -m scripts.train --config specnn_amplitude --gpu 0
 """
 
 import os
@@ -18,7 +18,7 @@ from loader.config import ConfLoader
 from model.simple_cnn import SimpleCNN, SimpleSpectrogramCNN
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--gpu", help="gpu to evaluate on", type=int, default=-1)
+parser.add_argument("--gpu", help="gpu to train on", type=int, default=-1)
 parser.add_argument("--config", help="config file", type=str, default="specnn")
 parser.add_argument("--codec", help="codec", type=str, default="")
 parser.add_argument("--weights", help="continue training or fine-tune", type=str, default="")
