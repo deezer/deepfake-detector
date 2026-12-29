@@ -2,7 +2,7 @@
 Simple evaluation code
 
 example:
-python -m scripts.final.eval --config specnn_amplitude --gpu 0 --steps 20 --repeat 5
+python -m scripts.calibration --config specnn_amplitude --gpu 0 --steps 20 --repeat 5
 """
 
 import argparse
@@ -23,8 +23,8 @@ parser.add_argument("--config", help="config file", type=str, default="specnn")
 parser.add_argument("--weights", help="weights file, else defaults to config", type=str)
 parser.add_argument("--encoder", help="eval model trained on only one encoder", type=str, default="")
 parser.add_argument("--gpu", help="gpu to evaluate on", type=int, default=-1)
-parser.add_argument("--steps", help="gpu to evaluate on", type=int, default=500)
-parser.add_argument("--repeat", help="gpu to evaluate on", type=int, default=-1)
+parser.add_argument("--steps", help="number of steps", type=int, default=500)
+parser.add_argument("--repeat", help="number of times to repeat each opened file", type=int, default=-1)
 parser.add_argument('--external_home', action='store_true')
 args = parser.parse_args()
 
